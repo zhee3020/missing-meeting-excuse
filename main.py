@@ -1,26 +1,31 @@
+"""Missing-a-meeting excuse, one sentence, dream edition."""
+
 import os
 
-ENTRY = "I joined the meeting in my head, nodded at everything, and only woke up for the action items."
+ENTRY_TEXT = (
+    "I joined the meeting in my head, nodded at everything, "
+    "and only woke up for the action items."
+)
 
 
-def validate(text):
-    assert text.strip(), "entry must not be blank"
-    assert len(text.split()) <= 20, "entry must be at most 20 words"
-    assert "\n" not in text, "entry must be one line"
+def validate(text: str) -> None:
+    assert text.strip(), "blank entry"
+    assert len(text.split()) <= 20, "gate: max 20 words"
+    assert "\n" not in text, "gate: single line"
 
 
-def main():
-    validate(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def write_entry() -> None:
+    validate(ENTRY_TEXT)
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        os.makedirs(target_dir, exist_ok=True)
+        destination = os.path.join(target_dir, "entry.txt")
+        with open(destination, "w", encoding="utf-8") as handle:
+            handle.write(ENTRY_TEXT)
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        with open("entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(ENTRY_TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
